@@ -6,7 +6,7 @@ import { withPaymentInterceptor, decodeXPaymentResponse } from "x402-axios";
 export function usePaymentContext() {
   const { data: walletClient, isError, isLoading } = useWalletClient();
 
-  const createImageExportSession = useCallback(async () => {
+  const createSession = useCallback(async () => {
     if (!walletClient || !walletClient.account) throw new Error("please connect your wallet");
     if (isError) throw new Error("wallet not connected");
     if (isLoading) throw new Error("wallet is loading");
@@ -19,41 +19,14 @@ export function usePaymentContext() {
     });
     
     const apiClient = withPaymentInterceptor(baseClient, walletClient);
-    const response = await apiClient.post("/api/payment", { amount: "$0.50" });
+    const response = await apiClient.post("/api/payment", { amount: "$0.001" });
     const paymentResponse = response.config.headers["X-PAYMENT"];
     
     if (!paymentResponse) throw new Error("payment response is absent");
+    
     const decoded = decodeXPaymentResponse(paymentResponse);
-    console.log(`Image export payment: ${JSON.stringify(decoded)}`);
-    return decoded;
+    console.log(`decoded payment response: ${JSON.stringify(decoded)}`);
   }, [walletClient, isError, isLoading]);
 
-  const createGifExportSession = useCallback(async () => {
-    if (!walletClient || !walletClient.account) throw new Error("please connect your wallet");
-    if (isError) throw new Error("wallet not connected");
-    if (isLoading) throw new Error("wallet is loading");
-    
-    const baseClient = axios.create({
-      baseURL: "https://payments.vistara.dev",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-    
-    const apiClient = withPaymentInterceptor(baseClient, walletClient);
-    const response = await apiClient.post("/api/payment", { amount: "$1.00" });
-    const paymentResponse = response.config.headers["X-PAYMENT"];
-    
-    if (!paymentResponse) throw new Error("payment response is absent");
-    const decoded = decodeXPaymentResponse(paymentResponse);
-    console.log(`GIF export payment: ${JSON.stringify(decoded)}`);
-    return decoded;
-  }, [walletClient, isError, isLoading]);
-
-  return { 
-    createImageExportSession, 
-    createGifExportSession,
-    isWalletConnected: !!(walletClient && walletClient.account),
-    isLoading 
-  };
+  return { createSession };
 }

@@ -30,14 +30,8 @@ export default {
         'card': '0 4px 12px hsla(222, 10%, 10%, 0.08)',
       },
       animation: {
-        'bounce-gentle': 'bounceGentle 2s ease-in-out infinite',
+        'bounce-gentle': 'bounce 2s infinite',
       },
-      keyframes: {
-        bounceGentle: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-5px)' },
-        }
-      }
     },
   },
   plugins: [],
