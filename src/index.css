@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: hsl(222, 10%, 95%);
+  --accent: hsl(38, 100%, 50%);
+  --primary: hsl(222, 100%, 50%);
+  --surface: hsl(222, 10%, 100%);
+  --text-primary: hsl(222, 10%, 15%);
+  --text-secondary: hsl(222, 10%, 35%);
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+}
+
+.text-warp-letter {
+  display: inline-block;
+  transition: all 0.3s cubic-bezier(0.215, 0.610, 0.355, 1.000);
+}
+
+.code-block {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+}
